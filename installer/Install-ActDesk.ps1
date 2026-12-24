@@ -1,11 +1,11 @@
-# Install ActDesk Agent on this Windows PC — run ONCE, as your regular user.
+# Install ActDesk Agent on this Windows PC -- run ONCE, as your regular user.
 #
 # What it does:
 #   1. Creates %LOCALAPPDATA%\ActDesk with a Python venv and the dependencies
 #      (mcp<2, psutil, uvicorn).
 #   2. Copies the agent (actdesk_agent.py) from this package.
 #   3. Generates the access token ON THIS MACHINE and stores it encrypted
-#      (Windows DPAPI, current user) in token.dpapi — the token never leaves
+#      (Windows DPAPI, current user) in token.dpapi -- the token never leaves
 #      this PC in plain text. It is shown ONCE at the end of this wizard:
 #      save it in your password manager.
 #   4. Writes the launcher Start-ActDesk.ps1 (decrypts the token in memory,
@@ -15,7 +15,7 @@
 #   6. Self-test: calls GET /health and prints the MCP client configuration.
 #
 # Safe defaults: binds to 127.0.0.1 (this PC only). For remote access from
-# your phone/other PCs, choose the Tailscale option and use YOUR tailnet —
+# your phone/other PCs, choose the Tailscale option and use YOUR tailnet --
 # never expose ActDesk directly to the public internet.
 
 $ErrorActionPreference = "Stop"
@@ -56,14 +56,14 @@ if (-not (Test-Path $tokenFile)) {
 # --- first-run wizard: listen address + roots ---
 Write-Host ""
 Write-Host "Where should ActDesk listen?"
-Write-Host "  [1] This PC only (127.0.0.1) — safest, for an AI client on this same PC"
-Write-Host "  [2] Tailscale (100.x) — reach it from your phone/other PCs on YOUR tailnet"
+Write-Host "  [1] This PC only (127.0.0.1) -- safest, for an AI client on this same PC"
+Write-Host "  [2] Tailscale (100.x) -- reach it from your phone/other PCs on YOUR tailnet"
 $choice = Read-Host "Choose 1 or 2 (default 1)"
 $hostIp = "127.0.0.1"
 if ($choice -eq "2") {
     $tsIp = (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
              Where-Object { $_.IPAddress -like "100.*" } | Select-Object -First 1).IPAddress
-    if (-not $tsIp) { throw "No 100.x address found — is Tailscale running on this PC?" }
+    if (-not $tsIp) { throw "No 100.x address found -- is Tailscale running on this PC?" }
     $hostIp = $tsIp
 }
 $port = 8877
@@ -103,7 +103,7 @@ Start-Sleep -Seconds 5
 try {
     $h = Invoke-RestMethod -Uri "http://$hostIp`:$port/health" -TimeoutSec 10
     Write-Host ""
-    Write-Host "ActDesk is UP: $($h.status) — service $($h.service) v$($h.version)" -ForegroundColor Green
+    Write-Host "ActDesk is UP: $($h.status) -- service $($h.service) v$($h.version)" -ForegroundColor Green
 } catch {
     Write-Host "Self-test could not reach /health yet. Check $Base\audit.log and try starting again." -ForegroundColor Yellow
 }
@@ -111,7 +111,7 @@ Write-Host ""
 Write-Host "Endpoint:  http://$hostIp`:$port/mcp"
 if ($freshToken) {
     Write-Host ""
-    Write-Host "*** YOUR ACCESS TOKEN (shown ONCE — save it in your password manager) ***" -ForegroundColor Yellow
+    Write-Host "*** YOUR ACCESS TOKEN (shown ONCE -- save it in your password manager) ***" -ForegroundColor Yellow
     Write-Host $freshToken
     Write-Host "*** Paste it in your MCP client config and in the ActDesk phone app (PWA). ***" -ForegroundColor Yellow
 } else {
@@ -120,5 +120,5 @@ if ($freshToken) {
 Write-Host ""
 Write-Host "MCP client config (example):"
 Write-Host "  { ""mcpServers"": { ""actdesk"": { ""url"": ""http://$hostIp`:$port/mcp"", ""headers"": { ""Authorization"": ""Bearer <YOUR TOKEN>"" } } } }"
-Write-Host "Phone app (PWA): https://actdesk.pages.dev/app — pair it with the endpoint + token above (same network/tailnet)."
+Write-Host "Phone app (PWA): https://actdesk.pages.dev/app -- pair it with the endpoint + token above (same network/tailnet)."
 Write-Host "Audit log: $Base\audit.log"
