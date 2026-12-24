@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActDesk — Your AI agent, on your machine</title>
+<meta name="description" content="ActDesk is a self-hosted, MCP-native desktop agent for Windows. Your AI assistant works on your own machine — files, terminal, processes — with no cloud and no subscription.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="ActDesk logo">ActDesk</a>
+    <nav class="nav-links">
+      <a href="docs.html">Docs</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="app/">Web App</a>
+      <a href="https://github.com/flavio110/actdesk">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="https://actdesk.pages.dev/download/actdesk-0.1.0-windows.zip">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/logo.svg" alt="ActDesk logo">
+    <h1>Your AI agent, <span class="grad">on your machine.</span></h1>
+    <p class="pitch">ActDesk is a self-hosted, MCP-native desktop agent for Windows. Connect any AI assistant over the Model Context Protocol and let it work on your own computer — files, terminal, processes — with no cloud in between.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://actdesk.pages.dev/download/actdesk-0.1.0-windows.zip">Download for Windows</a>
+      <a class="btn" href="https://github.com/flavio110/actdesk">View on GitHub</a>
+    </div>
+    <p class="sub">Open beta v0.1.0 · Apache-2.0 core · Free · Windows 10/11 x64 (Linux supported for the core server)</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="lede">Today's desktop agents ask you to rent your own computer back from the cloud. They run on someone else's infrastructure, charge a monthly subscription, lock you into one AI vendor, and ask you to trust a black box with your files. If the agent can act on your machine, it should <em>live</em> on your machine — under your rules, with an audit trail you can read.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Cloud dependency</h3>
+        <p>Hosted agents stop working when the service does, and your data leaves your network to get anything done.</p>
+      </div>
+      <div class="card">
+        <h3>Vendor lock-in</h3>
+        <p>Each assistant ships its own proprietary agent. Switch models and you start over — tools, permissions, history.</p>
+      </div>
+      <div class="card">
+        <h3>Trust without evidence</h3>
+        <p>Closed-source agents with third-party skill ecosystems have already shipped critical vulnerabilities and malicious add-ons. You can't audit what you can't read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">Three steps. No account, no cloud signup, nothing leaves your machine unless your AI client sends it.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Install ActDesk</h3>
+        <p>Download the portable ZIP, run <code>Install-ActDesk.ps1</code>. ActDesk generates a bearer token locally and binds to <code>127.0.0.1</code> by default — it never phones home.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Connect your AI client</h3>
+        <p>Point any MCP-compatible client at ActDesk with the local token. Claude, or any other MCP client — ActDesk doesn't care which model is on the other end.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Let it work — with guardrails</h3>
+        <p>The agent reads, writes, searches and runs commands inside the folders you allow. Destructive commands are blocked by default, and every action lands in a full local audit log.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Features</h2>
+    <p class="lede">The MCP core server works today in the open beta (v0.1.0). Two layers — the desktop GUI layer and the smart file-transfer layer — are in development and are marked as such, honestly.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>MCP core server <span class="badge badge-live">In beta</span></h3>
+        <p>30+ tools over the Model Context Protocol: file read/write/edit/search, terminal and process sessions, and batch operations — all confined to the root folders you allow.</p>
+      </div>
+      <div class="card">
+        <h3>Lossless large results</h3>
+        <p>Big tool outputs are compressed losslessly and returned with declared integrity hashes, so your agent sees complete results instead of silent truncation.</p>
+      </div>
+      <div class="card">
+        <h3>Full local audit log</h3>
+        <p>Every tool call is recorded locally. If the agent did it, you can read exactly what, when, and with what result.</p>
+      </div>
+      <div class="card">
+        <h3>Guardrails by default</h3>
+        <p>Bearer-token authentication, destructive commands blocked by default, and one-click agent shutdown disabled by default — safety is the shipping configuration, not an option.</p>
+      </div>
+      <div class="card">
+        <h3>Desktop GUI layer — "eyes &amp; hands" <span class="badge badge-dev">In development</span></h3>
+        <p>Observe apps by control name via accessibility (not just pixels), take screenshots, and drive mouse and keyboard — designed around one-shot dispatch permits, so the agent never approves itself.</p>
+      </div>
+      <div class="card">
+        <h3>Smart file transfer <span class="badge badge-dev">In development</span></h3>
+        <p>Chunked, compressed, sha256-verified, resumable transfers between machines — built for moving large files reliably across your own fleet.</p>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>Roadmap / In development:</strong> the desktop GUI layer ("eyes and hands") and the smart file-transfer layer are in development in the open beta. They are design goals of the current roadmap, not shipped features. What you can download and use today is the MCP core server described above.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>How ActDesk compares</h2>
+    <p class="lede">A fair look at the landscape, based on how each product is actually delivered.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th></th><th>ActDesk</th><th>OpenAI Skydive</th><th>Claude Computer Use</th><th>OpenClaw</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Runs where</strong></td>
+            <td class="yes">On your machine, self-hosted</td>
+            <td>Cloud-hosted</td>
+            <td>Cloud / API-driven sessions</td>
+            <td class="yes">Self-hosted</td>
+          </tr>
+          <tr>
+            <td><strong>Cost model</strong></td>
+            <td class="yes">Free, open-source core (Apache-2.0)</td>
+            <td>Subscription (up to ~$100/mo tiers)</td>
+            <td>API / subscription usage</td>
+            <td class="yes">Open source</td>
+          </tr>
+          <tr>
+            <td><strong>Protocol</strong></td>
+            <td class="yes">MCP-native — works with any MCP client</td>
+            <td>Proprietary</td>
+            <td>Proprietary tool interface</td>
+            <td>Own agent framework</td>
+          </tr>
+          <tr>
+            <td><strong>Real Windows support</strong></td>
+            <td class="yes">Yes — Windows is the primary target</td>
+            <td class="part">Limited</td>
+            <td class="part">Via virtual environments</td>
+            <td class="part">Community-dependent</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-machine</strong></td>
+            <td class="yes">Designed for your own fleet</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+            <td class="part">Partial</td>
+          </tr>
+          <tr>
+            <td><strong>Source you can audit</strong></td>
+            <td class="yes">Open-source core (Apache-2.0)</td>
+            <td class="no">Closed</td>
+            <td class="no">Closed</td>
+            <td class="yes">Open source</td>
+          </tr>
+          <tr>
+            <td><strong>Third-party skill ecosystem risk</strong></td>
+            <td class="yes">None — ActDesk ships no third-party skill ecosystem</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="no">Ecosystem had a CVSS 8.8 RCE and hundreds of malicious skills</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Security first, by design</h2>
+    <p class="lede">An agent that can act on your computer is a privileged program. ActDesk is built as if it will be attacked — because the category already has been.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Localhost by default</h3>
+        <p>ActDesk binds to <code>127.0.0.1</code>. It is not exposed to your LAN, let alone the internet, unless you deliberately change that. For remote access, use Tailscale or a VPN — never port-forward it.</p>
+      </div>
+      <div class="card">
+        <h3>Confined and authenticated</h3>
+        <p>File tools are confined to allowed root folders. Every request needs the locally generated bearer token. Destructive commands are blocked by default.</p>
+      </div>
+      <div class="card">
+        <h3>No third-party skill ecosystem</h3>
+        <p>OpenClaw's ecosystem suffered a CVSS 8.8 remote-code-execution flaw and hundreds of malicious skills. ActDesk ships no third-party skill ecosystem at all — the attack surface simply isn't there.</p>
+      </div>
+      <div class="card">
+        <h3>The agent never approves itself <span class="badge badge-dev">GUI layer · In development</span></h3>
+        <p>The desktop GUI layer is designed around one-shot dispatch permits: each sensitive action needs a fresh, scoped permit, and approval always comes from you — never from the agent. This is a design principle of the in-development GUI layer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Roadmap</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Item</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>MCP core server — 30+ file, terminal and process tools</td><td><span class="badge badge-live">Shipped in v0.1.0 beta</span></td></tr>
+          <tr><td>Audit log, bearer-token auth, destructive-command guardrails</td><td><span class="badge badge-live">Shipped in v0.1.0 beta</span></td></tr>
+          <tr><td>Desktop GUI layer — "eyes and hands" (accessibility, screenshots, mouse/keyboard)</td><td><span class="badge badge-dev">In development</span></td></tr>
+          <tr><td>Smart file transfer — chunked, compressed, sha256-verified, resumable</td><td><span class="badge badge-dev">In development</span></td></tr>
+          <tr><td>ActDesk Pro — phone approvals, multi-machine fleet jobs, macros, priority updates</td><td><span class="badge badge-dev">Coming soon</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-primary" href="docs.html">Read the docs</a> <a class="btn" href="pricing.html">See pricing</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong>ActDesk</strong> — self-hosted, MCP-native desktop agent.<br>
+      Core licensed under Apache-2.0.
+    </div>
+    <div>
+      <a href="docs.html">Docs</a> · <a href="pricing.html">Pricing</a> · <a href="app/">Web App</a> · <a href="https://github.com/flavio110/actdesk">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

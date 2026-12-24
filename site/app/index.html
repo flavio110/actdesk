@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ActDesk App</title>
+<meta name="description" content="Pair with your self-hosted ActDesk agent: status, tools, screen and approvals.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<!-- iOS install support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ActDesk">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="app-header">
+  <img src="../assets/logo.svg" alt="ActDesk logo">
+  <div>
+    <strong>ActDesk</strong>
+    <span id="conn-state" class="conn off">Not connected</span>
+  </div>
+  <button id="btn-disconnect" class="btn small ghost hidden" type="button">Disconnect</button>
+</header>
+
+<main>
+  <!-- Install hint -->
+  <div id="install-hint" class="banner hidden">
+    <span><strong>Add to Home Screen:</strong> tap your browser's Share / menu button and choose “Add to Home Screen” to install ActDesk as an app.</span>
+    <button id="install-dismiss" class="btn small" type="button">Dismiss</button>
+  </div>
+
+  <!-- Pairing -->
+  <section id="pairing" class="panel">
+    <h2>Pair with your agent</h2>
+    <p class="muted">Enter the address of the ActDesk agent running on your computer and the token it generated at install time. Both are stored only in this browser (localStorage). Reach your machine over your LAN or a VPN such as Tailscale — never expose ActDesk to the public internet.</p>
+    <label>Agent base URL
+      <input id="in-url" type="url" placeholder="http://127.0.0.1:8877" autocomplete="off" spellcheck="false">
+    </label>
+    <label>Bearer token
+      <input id="in-token" type="password" placeholder="Token printed by Install-ActDesk.ps1" autocomplete="off" spellcheck="false">
+    </label>
+    <button id="btn-connect" class="btn primary" type="button">Connect</button>
+    <p id="pair-msg" class="msg"></p>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+
+    <section class="panel">
+      <h2>Machine status</h2>
+      <div id="status-body" class="muted">Loading…</div>
+      <button id="btn-refresh-status" class="btn small" type="button">Refresh</button>
+    </section>
+
+    <section class="panel">
+      <h2>Screen <span class="badge dev">In development</span></h2>
+      <div id="screen-body">
+        <p class="muted">Asks the agent for a screenshot via the future <code>gui_foto</code> tool. The desktop GUI layer is in development, so on the current beta this will report that honestly.</p>
+      </div>
+      <button id="btn-screen" class="btn small" type="button">Request screenshot</button>
+    </section>
+
+    <section class="panel">
+      <h2>Tools &amp; tasks</h2>
+      <p class="muted">Talks to the agent over MCP (JSON-RPC at <code>{base}/mcp</code>). Lists the agent's tools and calls <code>server_info</code>.</p>
+      <div class="row">
+        <button id="btn-tools" class="btn small" type="button">List tools</button>
+        <button id="btn-serverinfo" class="btn small" type="button">Call server_info</button>
+      </div>
+      <label style="margin-top:12px">Call any tool (JSON arguments)
+        <input id="in-tool-name" type="text" placeholder="tool name, e.g. server_info" autocomplete="off" spellcheck="false">
+      </label>
+      <textarea id="in-tool-args" rows="3" spellcheck="false">{}</textarea>
+      <button id="btn-call" class="btn small" type="button">Call tool</button>
+      <pre id="tools-out" class="out">No calls yet.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Approvals</h2>
+      <div id="approvals-body">
+        <p class="muted">Approvals arrive here when the desktop module is enabled (in development).</p>
+      </div>
+      <button id="btn-approvals" class="btn small" type="button">Check for approvals</button>
+    </section>
+
+  </div>
+
+  <p class="foot muted"><a href="../index.html">ActDesk site</a> · <a href="../docs.html">Docs</a> · The agent never approves itself — approvals are yours.</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

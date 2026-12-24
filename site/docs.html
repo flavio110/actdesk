@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — ActDesk</title>
+<meta name="description" content="Install and configure ActDesk: requirements, setup steps, environment variables, security defaults, MCP client configuration and troubleshooting.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="ActDesk logo">ActDesk</a>
+    <nav class="nav-links">
+      <a href="docs.html">Docs</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="app/">Web App</a>
+      <a href="https://github.com/flavio110/actdesk">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="https://actdesk.pages.dev/download/actdesk-0.1.0-windows.zip">Download</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Installation &amp; usage</h2>
+    <p class="lede">ActDesk v0.1.0 (open beta) is the MCP core server: 30+ tools for files, terminal and process sessions. The desktop GUI layer and the smart file-transfer layer are in development — see the <a href="index.html">roadmap</a>.</p>
+
+    <h3 style="margin-top:36px">Requirements</h3>
+    <ul class="tight">
+      <li>Windows 10/11 x64, or Linux (core server)</li>
+      <li>Python 3.11 or newer</li>
+      <li>Any MCP-compatible AI client</li>
+    </ul>
+
+    <h3 style="margin-top:36px">Install steps</h3>
+    <ol>
+      <li><strong>Download</strong> the portable ZIP: <a href="https://actdesk.pages.dev/download/actdesk-0.1.0-windows.zip">actdesk-0.1.0-windows.zip</a> and extract it anywhere (for example <code>C:\ActDesk</code>).</li>
+      <li><strong>Run the installer</strong> from PowerShell in the extracted folder:
+        <pre><code>powershell -ExecutionPolicy Bypass -File .\Install-ActDesk.ps1</code></pre>
+      </li>
+      <li><strong>Save your token.</strong> The installer generates a bearer token locally and prints it once. It never leaves your machine. Store it somewhere safe — your MCP client needs it.</li>
+      <li><strong>Start ActDesk</strong> (the installer can also register it to start with Windows). By default it listens on <code>http://127.0.0.1:8877</code>.</li>
+      <li><strong>Connect an MCP client</strong> using the configuration example below.</li>
+    </ol>
+
+    <h3 style="margin-top:36px">Configuration (environment variables)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>ACTDESK_TOKEN</code></td><td>generated at install</td><td>Bearer token required on every request. Generated locally by the installer; set this to override it.</td></tr>
+          <tr><td><code>ACTDESK_HOST</code></td><td><code>127.0.0.1</code></td><td>Interface to bind. Keep it on localhost unless you understand the risk (see Security defaults).</td></tr>
+          <tr><td><code>ACTDESK_PORT</code></td><td><code>8877</code></td><td>TCP port the MCP server listens on.</td></tr>
+          <tr><td><code>ACTDESK_ROOTS</code></td><td>—</td><td>Allowed root folders for file tools, separated by <code>;</code> on Windows or <code>:</code> on Linux. File tools cannot escape these roots.</td></tr>
+          <tr><td><code>ACTDESK_AUDIT_LOG</code></td><td>—</td><td>Path of the local audit log file that records every tool call.</td></tr>
+          <tr><td><code>ACTDESK_ALLOW_DESTRUCTIVE</code></td><td><code>false</code></td><td>When <code>false</code> (the default), destructive commands are blocked. Only set to <code>true</code> if you fully accept the risk.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:36px">Security defaults</h3>
+    <ul class="tight">
+      <li>ActDesk <strong>binds to localhost (127.0.0.1) by default</strong>.</li>
+      <li><strong>Never expose ActDesk to the public internet.</strong> It is a privileged agent on your machine. Do not port-forward it and do not bind it to a public interface.</li>
+      <li>For remote access, reach the machine over <strong>Tailscale or another VPN</strong>, and connect to ActDesk through that private network.</li>
+      <li>Every request requires the bearer token. Treat the token like a password.</li>
+      <li>Destructive commands are blocked by default; one-click agent shutdown is disabled by default.</li>
+      <li>Review the audit log (<code>ACTDESK_AUDIT_LOG</code>) to see everything the agent has done.</li>
+    </ul>
+
+    <h3 style="margin-top:36px">MCP client configuration example</h3>
+    <p>Add ActDesk as an HTTP MCP server in your client, passing the token as a bearer header. Example (JSON):</p>
+    <pre><code>{
+  "mcpServers": {
+    "actdesk": {
+      "url": "http://127.0.0.1:8877/mcp",
+      "headers": {
+        "Authorization": "Bearer &lt;YOUR_ACTDESK_TOKEN&gt;"
+      }
+    }
+  }
+}</code></pre>
+    <p>Replace <code>&lt;YOUR_ACTDESK_TOKEN&gt;</code> with the token printed by the installer. Exact field names vary slightly between MCP clients; the essentials are the URL and the <code>Authorization: Bearer</code> header.</p>
+    <p>You can sanity-check a running server without any client:</p>
+    <pre><code>curl http://127.0.0.1:8877/health</code></pre>
+
+    <h3 style="margin-top:36px">Troubleshooting</h3>
+    <div class="kv">
+      <div class="card">
+        <h3>Client can't connect</h3>
+        <p>Confirm ActDesk is running and <code>curl http://127.0.0.1:8877/health</code> answers. Check that <code>ACTDESK_PORT</code> in the client URL matches the server, and that no firewall prompt for Python was dismissed.</p>
+      </div>
+      <div class="card">
+        <h3>401 / unauthorized</h3>
+        <p>The token in the client's <code>Authorization</code> header doesn't match the server's. Re-copy the token printed at install time, or set <code>ACTDESK_TOKEN</code> explicitly on both sides and restart ActDesk.</p>
+      </div>
+      <div class="card">
+        <h3>File tool refuses a path</h3>
+        <p>By design: file tools only work inside <code>ACTDESK_ROOTS</code>. Add the folder to the allowed roots and restart ActDesk.</p>
+      </div>
+      <div class="card">
+        <h3>A command was blocked</h3>
+        <p>Destructive commands are blocked by default. Check the audit log for the blocked call. Only set <code>ACTDESK_ALLOW_DESTRUCTIVE=true</code> if you understand and accept the risk.</p>
+      </div>
+      <div class="card">
+        <h3>Port already in use</h3>
+        <p>Another process owns port 8877. Set <code>ACTDESK_PORT</code> to a free port and update the client URL to match.</p>
+      </div>
+      <div class="card">
+        <h3>Screenshots / GUI tools missing</h3>
+        <p>Expected in v0.1.0: the desktop GUI layer ("eyes and hands") is in development and not part of the beta. The <a href="app/">web app</a> shows the same status honestly when those tools are unavailable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong>ActDesk</strong> — self-hosted, MCP-native desktop agent.<br>
+      Core licensed under Apache-2.0.
+    </div>
+    <div>
+      <a href="index.html">Home</a> · <a href="pricing.html">Pricing</a> · <a href="app/">Web App</a> · <a href="https://github.com/flavio110/actdesk">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

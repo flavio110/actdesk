@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — ActDesk</title>
+<meta name="description" content="ActDesk Core is free and open source (Apache-2.0). ActDesk Pro is coming soon — join the waitlist.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="ActDesk logo">ActDesk</a>
+    <nav class="nav-links">
+      <a href="docs.html">Docs</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="app/">Web App</a>
+      <a href="https://github.com/flavio110/actdesk">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="https://actdesk.pages.dev/download/actdesk-0.1.0-windows.zip">Download</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lede">The ActDesk core is free and open source — no subscription, no cloud account. Pro adds fleet and convenience features for people running ActDesk on several machines.</p>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Core</h3>
+        <div class="amount">Free</div>
+        <p style="color:var(--muted)">Open source · Apache-2.0</p>
+        <ul>
+          <li>MCP core server with 30+ tools</li>
+          <li>File tools confined to allowed roots</li>
+          <li>Terminal &amp; process sessions, batch operations</li>
+          <li>Lossless compression of large results with integrity hashes</li>
+          <li>Full local audit log</li>
+          <li>Bearer-token auth &amp; destructive-command guardrails</li>
+          <li>Works with any MCP client</li>
+        </ul>
+        <p><a class="btn btn-primary" href="https://actdesk.pages.dev/download/actdesk-0.1.0-windows.zip">Download Core</a></p>
+      </div>
+      <div class="price-card pro">
+        <h3>Pro <span class="badge badge-dev">Coming soon</span></h3>
+        <div class="amount">To be announced</div>
+        <p style="color:var(--muted)">Pricing not set yet — no numbers until launch.</p>
+        <ul>
+          <li>Phone approvals for sensitive actions</li>
+          <li>Multi-machine fleet jobs</li>
+          <li>Macros</li>
+          <li>Priority updates</li>
+        </ul>
+        <!-- Waitlist placeholder: there is no backend yet, and no waitlist
+             mailbox has been published. The form only shows a client-side
+             confirmation. Wire this to a real list provider (or a mailto
+             address) before launch. -->
+        <form class="waitlist" id="waitlist-form">
+          <input type="email" id="waitlist-email" placeholder="you@example.com" required aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Join the waitlist</button>
+        </form>
+        <p class="form-msg" id="waitlist-msg">You're on the list. We'll email you when Pro launches.</p>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Feature</th><th>Core — Free</th><th>Pro — Coming soon</th></tr></thead>
+        <tbody>
+          <tr><td>MCP core server (30+ tools)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+          <tr><td>Audit log, token auth, guardrails</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+          <tr><td>Self-hosted, no cloud required</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Phone approvals</td><td class="no">—</td><td class="yes">Included</td></tr>
+          <tr><td>Multi-machine fleet jobs</td><td class="no">—</td><td class="yes">Included</td></tr>
+          <tr><td>Macros</td><td class="no">—</td><td class="yes">Included</td></tr>
+          <tr><td>Priority updates</td><td class="no">—</td><td class="yes">Included</td></tr>
+          <tr><td>Price</td><td><strong>Free</strong> (Apache-2.0)</td><td><strong>To be announced</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p><strong>Note:</strong> phone approvals relate to the desktop GUI layer, which is in development in the open beta. Pro launches only when those features are real — we don't sell vaporware.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong>ActDesk</strong> — self-hosted, MCP-native desktop agent.<br>
+      Core licensed under Apache-2.0.
+    </div>
+    <div>
+      <a href="index.html">Home</a> · <a href="docs.html">Docs</a> · <a href="app/">Web App</a> · <a href="https://github.com/flavio110/actdesk">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Waitlist placeholder: no backend. Shows a client-side confirmation only.
+document.getElementById('waitlist-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('waitlist-email').value.trim();
+  if (!email) return;
+  document.getElementById('waitlist-msg').style.display = 'block';
+  e.target.querySelector('button').disabled = true;
+});
+</script>
+
+</body>
+</html>
